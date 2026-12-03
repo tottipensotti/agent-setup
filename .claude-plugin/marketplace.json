@@ -1,0 +1,11 @@
+{
+  "name": "agent-setup",
+  "owner": { "name": "tottipensotti" },
+  "plugins": [
+    {
+      "name": "agent-setup",
+      "source": "./",
+      "description": "Haiku subagents (search, grep, audit), a Linear PM skill and STE output styles for data engineering work."
+    }
+  ]
+}
