@@ -4,7 +4,8 @@ A Claude Code setup for data engineering work.
 
 | Part | Files | What it does |
 |---|---|---|
-| Subagents | `agents/search.md`, `grep.md`, `audit.md` | Haiku agents that map the repo, find call sites, and check the diff and run tests. |
+| Helper subagents | `agents/search.md`, `grep.md`, `audit.md` | Haiku agents that map the repo, find call sites, and check the diff and run tests. |
+| Specialist subagents | `agents/data-engineer.md`, `infra-engineer.md`, `architect.md` | Sonnet agents that build pipelines and plan infra changes; an Opus read-only architect that writes decision records. |
 | Working rule | `templates/CLAUDE.md` | Tells the main session to send searches and test runs to those subagents. |
 | PM skill | `skills/pm/SKILL.md` | `/pm spec \| issue \| today \| week \| review \| start <ISSUE>` with Linear. |
 | Output styles | `output-styles/ste.md`, `ste-learn.md` | Simplified Technical English answers. `STE Learn` adds a Learn block. |
@@ -29,6 +30,8 @@ If `config.md` is missing, `/pm` asks for the values and creates it.
 
 ## Notes
 
-- The subagents use `claude-haiku-5-5`. Change `model:` in `agents/*.md` if your account uses another model.
+- The helper subagents use `claude-haiku-5-5`, the specialists `claude-sonnet-5-5` and `claude-opus-5-5`. Change `model:` in `agents/*.md` if your account uses another model.
 - Plugin subagents can show with a prefix, e.g. `agent-setup:search`.
+- `infra-engineer` never runs apply or deploy commands. `data-engineer` asks before a full refresh, a backfill or a delete.
+- The specialist agents draw on [wshobson/agents](https://github.com/wshobson/agents) and [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (both MIT).
 - `/pm start <ISSUE>` opens a new session in a worktree. It needs the Claude desktop app.

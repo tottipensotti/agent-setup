@@ -1,6 +1,6 @@
 {
   "name": "agent-setup",
-  "version": "1.0.0",
-  "description": "Haiku subagents (search, grep, audit), a Linear PM skill and STE output styles for data engineering work.",
+  "version": "1.1.0",
+  "description": "Haiku helper subagents, data-engineer, infra-engineer and architect agents, a Linear PM skill and STE output styles for data engineering work.",
   "author": { "name": "tottipensotti" }
 }
