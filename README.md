@@ -7,7 +7,7 @@ A Claude Code setup for data engineering work.
 | Helper subagents | `agents/search.md`, `grep.md`, `audit.md` | Haiku agents that map the repo, find call sites, and check the diff and run tests. |
 | Specialist subagents | `agents/data-engineer.md`, `infra-engineer.md`, `architect.md` | Sonnet agents that build pipelines and plan infra changes; an Opus read-only architect that writes decision records. |
 | Working rule | `templates/CLAUDE.md` | Tells the main session to send searches and test runs to those subagents. |
-| PM skill | `skills/pm/SKILL.md` | `/pm spec \| issue \| today \| week \| review \| start <ISSUE>` with Linear. |
+| PM skill | `skills/pm/SKILL.md` | `/pm spec \| issue \| today \| week \| review \| start <ISSUE>` with Linear, Jira, Trello or GitHub Issues. |
 | Output styles | `output-styles/ste.md`, `ste-learn.md` | Simplified Technical English answers. `STE Learn` adds a Learn block. |
 | Settings | `templates/settings.json` | Sonnet main model, Opus advisor, STE output style. |
 
@@ -20,11 +20,13 @@ A Claude Code setup for data engineering work.
 
 ## Set up the PM skill
 
-The skill needs the Linear connector (MCP) in Claude Code.
+The skill needs the connector (MCP) for your tracker in Claude Code: Linear, Atlassian (Jira), a Trello server, or GitHub. For GitHub Issues, the `gh` CLI also works.
 
 1. Copy `templates/pm/config.md` to `~/.claude/pm/config.md`.
-2. Fill in your Linear team name, team key and project.
+2. Fill in the tracker, workspace, project and the stage map (your status or list names).
 3. Copy `templates/pm/dates.md` to `~/.claude/pm/dates.md`.
+
+`skills/pm/trackers.md` holds the notes for each tracker. To add a tracker, add a section there.
 
 If `config.md` is missing, `/pm` asks for the values and creates it.
 
